@@ -3,6 +3,11 @@ if (typeof $.cookie('token') === 'undefined'){
    } else {
     window.location.replace("/dashboard");
    }
+/**
+ * Handles the click event for the submit button on the registration page.
+ * @param {Event} event - The click event.
+ * @returns {void}
+ */
 $("#submit").click(function () {
     $('#submit').html('<i class="fa fa-refresh fa-lg fa-spin" style="color: #ffffff;"></i>').prop('disabled', true);
    

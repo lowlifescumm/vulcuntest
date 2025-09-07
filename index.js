@@ -59,7 +59,12 @@ app.use('/api', api)
 app.use(cookieParser())
 app.use(static(path.join(__dirname, 'public'),{dotfiles: 'allow'}))
 
-
+/**
+ * Renders the landing page.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/', lpauth, async function (req, res, next) {
     try {
         const user = await Users.findById((req.user.id));
@@ -70,7 +75,12 @@ app.get('/', lpauth, async function (req, res, next) {
         res.render('landing1', { layout: 'landing', User: user });
     }
 });
-
+/**
+ * Renders the landing page with a countdown timer.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/vc1000', lpauth, async function (req, res, next) {
 
     try {
@@ -83,36 +93,70 @@ app.get('/vc1000', lpauth, async function (req, res, next) {
     }
 
 });
-
+/**
+ * Renders the login page.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/login', function (req, res, next) {
     res.render('login', { layout: 'main' });
 });
-
+/**
+ * Renders the opt-in page.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/optin', function (req, res, next) {
     res.render('optin', { layout: 'main' });
 });
-
+/**
+ * Renders the opt-in page for virtual currency.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/optinvc', function (req, res, next) {
     res.render('optinvc', { layout: 'mainOptin' });
 });
 
-
+/**
+ * Renders the thank you page.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/thankyou', function (req, res, next) {
     res.render('thankyou', { layout: 'main' });
 });
 
-
+/**
+ * Renders the registration page.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/register', function (req, res, next) {
     res.render('register', { layout: 'main' });
 });
-
+/**
+ * Renders the payments page for authenticated users.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @param {import('express').NextFunction} next The next middleware function.
+ */
 app.get('/payments', auth, async function (req, res, next) {
 
     const user = await Users.findById(req.user.id);
     res.render('payments', { layout: 'loggedin', User: user.toObject() });
 
 });
-
+/**
+ * Handles postback requests from offer walls.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ */
 app.get('/postb', async (req, res) => {
     try {
         const { offer_id, payout, affid } = req.query
@@ -138,7 +182,12 @@ app.get('/postb', async (req, res) => {
     res.status(200)
 
 })
-
+/**
+ * Handles user registration.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @returns {Promise<void>}
+ */
 app.post('/register', [
     body('email').isEmail().withMessage("Invalid email"),
     body('password').isLength({ min: 8 }).withMessage("Invalid password minimum characters: 8")
@@ -219,7 +268,12 @@ app.post('/register', [
         }
     );
 })
-
+/**
+ * Handles user login.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @returns {Promise<void>}
+ */
 app.post('/login', async (req, res) => {
     const { email, password } = req.body;
     let user = await Users.findOne({
@@ -256,7 +310,11 @@ app.post('/login', async (req, res) => {
         }
     );
 })
-
+/**
+ * Determines the device type from the user agent string.
+ * @param {string} ua - The user agent string.
+ * @returns {string} The device type (e.g., "ipad", "android", "iphone", "desktop").
+ */
 function getDeviceType(ua) {
     if (/(ipad)|(android(?!.*mobi))/i.test(ua)) {
         return "ipad";
@@ -265,7 +323,12 @@ function getDeviceType(ua) {
     else if (/(iPhone)/.test(ua)) return "iphone";
     return "desktop";
 };
-
+/**
+ * Renders the user dashboard.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @returns {Promise<void>}
+ */
 app.get("/dashboard", auth, async (req, res) => {
     try {
         let countryCode = 'NA'
@@ -292,7 +355,12 @@ app.get("/dashboard", auth, async (req, res) => {
     }
 });
 
-
+/**
+ * Renders the admin dashboard.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @returns {Promise<void>}
+ */
 app.get("/admin", adminAuth, async (req, res) => {
     try {
 
@@ -330,7 +398,12 @@ app.get("/admin", adminAuth, async (req, res) => {
 
     }
 });
-
+/**
+ * Handles POST requests to the admin endpoint.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ * @returns {Promise<void>}
+ */
 app.post('/admin',adminAuth, async (req, res) => {
     const value = await req.to_range
 
@@ -338,7 +411,11 @@ app.post('/admin',adminAuth, async (req, res) => {
     res.json({rangeVal:value})
     
 });
-
+/**
+ * Renders the FAQ page for authenticated users.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ */
 app.get("/faq", auth, async (req, res) => {
     try {
         
@@ -350,7 +427,11 @@ app.get("/faq", auth, async (req, res) => {
 
     }
 });
-
+/**
+ * Renders the tutorial page for authenticated users.
+ * @param {import('express').Request} req The request object.
+ * @param {import('express').Response} res The response object.
+ */
 app.get("/tutorial", auth, async (req, res) => {
     try {
         

@@ -1,3 +1,7 @@
+/**
+ * Initializes the multi-step form on document ready.
+ * @param {function} ready - The function to execute when the document is ready.
+ */
 $( document ).ready(function() {
     var base_color = "rgb(230,230,230)";
     var active_color = "#ffdd57";
@@ -18,7 +22,12 @@ $( document ).ready(function() {
         svgWidth +
         ' 24" xml:space="preserve"></svg>'
     );
-    
+    /**
+     * Creates an SVG element with the given tag and attributes.
+     * @param {string} tag The SVG tag name.
+     * @param {object} attrs The attributes for the SVG element.
+     * @returns {SVGElement} The created SVG element.
+     */
     function makeSVG(tag, attrs) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
       for (var k in attrs) el.setAttribute(k, attrs[k]);
@@ -54,6 +63,11 @@ $( document ).ready(function() {
     $("circle:nth-of-type(1)").css("fill", active_color);
     
      
+    /**
+     * Handles the click event for the next and previous buttons.
+     * @param {Event} event - The click event.
+     * @returns {void}
+     */
     $(".button").click(function () {
       $("#svg_form_time rect").css("fill", active_color);
       $("#svg_form_time circle").css("fill", active_color);

@@ -1,12 +1,25 @@
+/**
+ * Handles the click event for the logout button.
+ * @param {Event} event - The click event.
+ * @returns {void}
+ */
 $("#logout").click(function () {
     document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     window.location.replace("/");
 }); 
-
+/**
+ * Handles the click event for the delete button.
+ * @param {Event} event - The click event.
+ * @returns {void}
+ */
 $('.delete').on('click', function(){
     $(this).parent('div').remove();
 })
-
+/**
+ * Toggles the "is-active" class on the navbar burger and menu.
+ * @param {Event} event - The DOMContentLoaded event.
+ * @returns {void}
+ */
 document.addEventListener('DOMContentLoaded', function () {
 
     // Get all "navbar-burger" elements
